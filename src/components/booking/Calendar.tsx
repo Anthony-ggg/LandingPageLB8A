@@ -110,7 +110,7 @@ export function Calendar({
 
   return (
     <section id="horarios" className="bg-white">
-      <SectionContainer>
+      <SectionContainer className="reveal reveal-delay-1">
         <SectionHeader
           title="Horarios disponibles"
           description={
@@ -121,13 +121,13 @@ export function Calendar({
         {/* Zona horaria */}
         <div className="flex flex-col md:flex-row gap-4 items-end mb-8">
           <div className="flex-1">
-            <label className="block text-xs font-semibold text-[#8E6B73] uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">
               Tu zona horaria
             </label>
             <select
               value={timezone}
               onChange={(e) => onTimezoneChange(e.target.value as string)}
-              className="w-full rounded-md border border-[#F0E2DE] bg-white px-3 py-2.5 text-sm text-[#4A2E35] focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-transparent"
+              className="w-full rounded-md border border-lavender/60 bg-white px-3 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-mauve focus:border-transparent"
             >
               {TIMEZONE_OPTIONS.map((tz: { value: string; label: string }) => (
                 <option key={tz.value} value={tz.value}>
@@ -139,7 +139,7 @@ export function Calendar({
           <button
             type="button"
             onClick={() => onTimezoneChange(detectTimezone())}
-            className="px-4 py-2.5 rounded-md border border-[#F0E2DE] bg-white text-sm text-[#4A2E35] shadow-sm hover:bg-[#FDF2F0] transition-colors"
+            className="px-4 py-2.5 rounded-md border border-lavender/60 bg-white text-sm text-charcoal shadow-sm hover:bg-lavender/20 transition-colors"
           >
             Usar mi zona actual
           </button>
@@ -150,7 +150,7 @@ export function Calendar({
           <button
             type="button"
             onClick={() => goToOffset(-7)}
-            className="rounded-md p-2 text-[#8E6B73] hover:text-[#C5A059] hover:bg-[#FDF2F0] transition-colors"
+            className="rounded-md p-2 text-text-muted hover:text-mauve hover:bg-[#FFF9FC] transition-colors"
             aria-label="Semana anterior"
           >
             <ChevronLeft size={18} />
@@ -168,10 +168,10 @@ export function Calendar({
                   onClick={() => selectDay(day)}
                   className={`flex flex-col items-center gap-1 rounded-lg border px-3 py-3 text-sm transition-all ${
                     isSel
-                      ? 'border-[#C5A059] bg-[#C5A059] text-white'
+                      ? 'border-mauve bg-mauve text-white'
                       : today
-                      ? 'border-[#F0E2DE] bg-[#FDF2F0] text-[#4A2E35] font-medium ring-1 ring-[#C5A059]'
-                      : `border-[#F0E2DE] bg-white text-[#8E6B73] hover:border-[#C5A059] hover:bg-[#FDF2F0] ${
+                      ? 'border-lavender/60 bg-lavender/20 text-charcoal font-medium ring-1 ring-mauve'
+                      : `border-lavender/40 bg-white text-text-muted hover:border-mauve hover:bg-lavender/20 ${
                           !hasAvailable ? 'opacity-50 cursor-not-allowed' : ''
                         }`
                   }`}
@@ -187,7 +187,7 @@ export function Calendar({
           <button
             type="button"
             onClick={() => goToOffset(7)}
-            className="rounded-md p-2 text-[#8E6B73] hover:text-[#C5A059] hover:bg-[#FDF2F0] transition-colors"
+            className="rounded-md p-2 text-text-muted hover:text-mauve hover:bg-[#FFF9FC] transition-colors"
             aria-label="Semana siguiente"
           >
             <ChevronRight size={18} />
@@ -198,29 +198,29 @@ export function Calendar({
         <div className="mb-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
             <div>
-              <p className="text-sm font-semibold text-[#4A2E35]">
+              <p className="text-sm font-semibold text-charcoal">
                 {selectedDate.weekday}, {String(selectedDate.day).padStart(2,'0')}/{String(selectedDate.month).padStart(2,'0')}
               </p>
-              <p className="text-xs text-[#8E6B73]">Hora de Jossbell · Madrid</p>
+              <p className="text-xs text-text-muted">Hora de Jossbell · Madrid</p>
             </div>
             <div className="flex gap-3">
               <div className="hidden md:flex flex-col items-end">
-                <span className="text-xs font-semibold text-[#C5A059]">Madrid</span>
-                <span className="text-sm text-[#4A2E35]">{madridTime}</span>
+                <span className="text-xs font-semibold text-mauve">Madrid</span>
+                <span className="text-sm text-charcoal">{madridTime}</span>
               </div>
               <div className="flex flex-col items-end">
-                <span className="text-xs font-semibold text-[#8E6B73]">
+                <span className="text-xs font-semibold text-text-muted">
                   {tzOption?.city || timezone}
                 </span>
-                <span className="text-sm text-[#4A2E35]">{localTime}</span>
+                <span className="text-sm text-charcoal">{localTime}</span>
               </div>
             </div>
           </div>
 
           {slotsForSelectedDate.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#F0E2DE] bg-[#FDF2F0] p-10 text-center">
-              <CalendarIcon size={32} className="mx-auto mb-3 text-[#C9B7BD]" />
-              <p className="text-sm text-[#8E6B73]">
+            <div className="rounded-xl border border-dashed border-lavender/40 bg-[#FFF9FC] p-10 text-center">
+              <CalendarIcon size={32} className="mx-auto mb-3 text-text-muted" />
+              <p className="text-sm text-text-muted">
                 No hay horarios disponibles para esta fecha. Prueba otro día.
               </p>
             </div>
@@ -239,10 +239,10 @@ export function Calendar({
                     onClick={() => (isOccupied ? undefined : selectSlot(slot))}
                     className={`flex flex-col items-center justify-center gap-2 rounded-xl border px-4 py-4 text-sm transition-all ${
                       isSel
-                        ? 'border-[#C5A059] bg-[#C5A059] text-white shadow-md'
+                        ? 'border-mauve bg-mauve text-white shadow-md'
                         : isOccupied
-                        ? 'border-[#F0E2DE] bg-[#FDF2F0] text-[#C9B7BD] cursor-not-allowed'
-                        : 'border-[#F0E2DE] bg-white text-[#4A2E35] hover:border-[#C5A059] hover:bg-[#FDF2F0] hover:text-[#C5A059] active:bg-[#F3E8D9]'
+                        ? 'border-lavender/40 bg-[#FFF9FC] text-lavender/40 cursor-not-allowed'
+                        : 'border-lavender/40 bg-white text-charcoal hover:border-mauve hover:bg-lavender/20 hover:text-mauve active:bg-lavender/10'
                     }`}
                   >
                     {isSel ? (
@@ -265,26 +265,26 @@ export function Calendar({
 
         {/* Resumen del horario seleccionado */}
         {selectedSlot && instant && (
-          <div className="rounded-xl border border-[#F0E2DE] bg-white p-6 shadow-sm mb-8">
+          <div className="rounded-xl border border-lavender/60 bg-white p-6 shadow-sm mb-8">
             <div className="flex items-start gap-3 mb-4">
-              <CheckCircle2 size={20} className="text-[#C5A059] flex-shrink-0 mt-0.5" />
+              <CheckCircle2 size={20} className="text-mauve flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-[#4A2E35]">Horario seleccionado</p>
-                <p className="text-sm text-[#8E6B73]">
+                <p className="font-semibold text-charcoal">Horario seleccionado</p>
+                <p className="text-sm text-text-muted">
                   {formatDateTime(instant, MADRID_TZ)} (Madrid)
                 </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <GlobeIcon size={20} className="text-[#8E6B73] flex-shrink-0 mt-0.5" />
+              <GlobeIcon size={20} className="text-text-muted flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-[#4A2E35]">Tu hora local</p>
-                <p className="text-sm text-[#8E6B73]">
+                <p className="font-semibold text-charcoal">Tu hora local</p>
+                <p className="text-sm text-text-muted">
                   {localDateStr}{dateChanged ? ' (día local distinto)' : ''}
                 </p>
               </div>
             </div>
-            <p className="mt-4 text-xs text-[#C9B7BD]">
+            <p className="mt-4 text-xs text-text-muted">
               Estos horarios son ficticios y solo forman parte del prototipo de demostración.
             </p>
           </div>
@@ -308,23 +308,23 @@ export function Calendar({
 function cnDay(today: boolean, sel: boolean): string {
   let base = 'text-xs font-medium';
   if (sel) base += ' text-white';
-  else if (today) base += ' text-[#C5A059]';
-  else base += ' text-[#8E6B73]';
+  else if (today) base += ' text-mauve';
+  else base += ' text-text-muted';
   return base;
 }
 
 function cnNum(today: boolean, sel: boolean): string {
   let base = 'text-lg font-bold';
   if (sel) base += ' text-white';
-  else if (today) base += ' text-[#C5A059]';
-  else base += ' text-[#4A2E35]';
+  else if (today) base += ' text-mauve';
+  else base += ' text-charcoal';
   return base;
 }
 
 function cnSmall(today: boolean, sel: boolean): string {
   let base = 'text-[10px] uppercase tracking-wider';
   if (sel) base += ' text-white/80';
-  else if (today) base += ' text-[#C5A059]';
-  else base += ' text-[#C9B7BD]';
+  else if (today) base += ' text-mauve';
+  else base += ' text-text-muted';
   return base;
 }

@@ -33,7 +33,7 @@ export function Modal({ isOpen, onClose, title, className, children }: ModalProp
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div
-        className="fixed inset-0 bg-[#4A2E35]/50 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-charcoal/50 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -48,17 +48,17 @@ export function Modal({ isOpen, onClose, title, className, children }: ModalProp
       >
         {title && (
           <div className="flex items-center gap-2 mb-4">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3E8D9] text-[#C5A059] font-semibold text-sm">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-lavender/30 text-mauve font-semibold text-sm">
               {title.charAt(0)}
             </div>
-            <h3 className="text-lg font-semibold text-[#4A2E35]">{title}</h3>
+            <h3 className="text-lg font-semibold text-charcoal">{title}</h3>
           </div>
         )}
         <div className="mb-6">{children}</div>
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 rounded-full p-1.5 text-[#8E6B73] hover:bg-[#FDF2F0] hover:text-[#C5A059] transition-colors"
+          className="absolute right-3 top-3 rounded-full p-1.5 text-text-muted hover:bg-[#FFF9FC] hover:text-mauve transition-colors"
           aria-label="Cerrar"
         >
           <X size={20} />

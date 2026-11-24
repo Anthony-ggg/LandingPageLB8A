@@ -10,17 +10,17 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   const linkClass =
-    'text-[#FDF2F0] transition-colors duration-300 hover:text-[#C5A059]';
+    'text-[#FFF9FC] transition-colors duration-300 hover:text-mauve';
 
   const headingClass =
-    'mb-5 text-xs font-bold uppercase tracking-[0.16em] text-[#FDF2F0]';
+    'mb-5 text-xs font-bold uppercase tracking-[0.16em] text-[#FFF9FC]';
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#4A2E35]/40 bg-[#3B1F25] text-[#FDF2F0]">
+    <footer className="relative overflow-hidden border-t border-[#29232B]/40 bg-charcoal text-[#FFF9FC]">
 
       {/* Decoración muy discreta */}
-      <div className="absolute -top-32 -right-24 h-80 w-80 rounded-full bg-[#C5A059]/10 blur-3xl" />
-      <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#C5A059]/5 blur-3xl" />
+      <div className="absolute -top-32 -right-24 h-80 w-80 rounded-full bg-mauve/10 blur-3xl" />
+      <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-mauve/5 blur-3xl" />
 
       <div className="container relative mx-auto px-4 py-14 md:px-6 md:py-16">
 
@@ -29,21 +29,21 @@ export function Footer() {
           {/* Marca */}
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4A2E35]/40 bg-[#4A2E35]/30 text-[#FDF2F0]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#29232B]/40 bg-[#29232B]/30 text-[#FFF9FC]">
                 <Sparkles size={19} />
               </div>
 
               <div>
-                <h3 className="text-xl font-semibold tracking-tight text-white">
+                <h3 className="text-xl font-semibold tracking-tight text-white font-serif">
                   Jossbell
                 </h3>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[#C5A059]">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-mauve">
                   Tutorías de español
                 </p>
               </div>
             </div>
 
-            <p className="max-w-xs text-sm leading-7 text-[#C9B7BD]">
+            <p className="max-w-xs text-sm leading-7 text-text-muted">
               Un espacio para aprender español de manera cercana,
               personalizada y a tu propio ritmo.
             </p>
@@ -90,7 +90,7 @@ export function Footer() {
 
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#4A2E35]/40 bg-[#4A2E35]/30 text-[#FDF2F0]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#29232B]/40 bg-[#29232B]/30 text-[#FFF9FC]">
                   <Mail size={16} />
                 </div>
 
@@ -103,7 +103,7 @@ export function Footer() {
               </li>
 
               <li className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#4A2E35]/40 bg-[#4A2E35]/30 text-[#FDF2F0]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#29232B]/40 bg-[#29232B]/30 text-[#FFF9FC]">
                   <Smartphone size={16} />
                 </div>
 
@@ -119,10 +119,10 @@ export function Footer() {
         </div>
 
         {/* Pie inferior */}
-        <div className="border-t border-[#4A2E35]/40 pt-7">
+        <div className="border-t border-[#29232B]/40 pt-7">
           <div className="flex flex-col items-center justify-between gap-5 md:flex-row">
 
-            <p className="text-xs text-[#C9B7BD]">
+            <p className="text-xs text-text-muted">
               © {currentYear} Jossbell. Todos los derechos reservados.
             </p>
 
@@ -136,7 +136,7 @@ export function Footer() {
               </a>
             </div>
 
-            <p className="max-w-sm text-center text-xs italic leading-5 text-[#C9B7BD] md:text-right">
+            <p className="max-w-sm text-center text-xs italic leading-5 text-text-muted md:text-right">
               Prototipo demostrativo. Los formularios y la agenda no generan
               reservas reales.
             </p>

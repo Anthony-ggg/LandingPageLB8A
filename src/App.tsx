@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { detectTimezone } from '@/lib/timeUtils';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -11,6 +11,7 @@ import { Confirmation } from '@/components/booking/Confirmation';
 import { Reviews } from '@/components/reviews/Reviews';
 import { Contact } from '@/components/contact/Contact';
 import { FAQs } from '@/components/faq/FAQs';
+
 function App() {
   const [timezone, setTimezone] = useState<string>(detectTimezone());
 
@@ -38,8 +39,26 @@ function App() {
     scrollTo('horarios');
   }, [scrollTo]);
 
+  // Scroll reveal: añade clase 'visible' a elementos con class 'reveal' al hacer scroll
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { rootMargin: '0px 0px -60px 0px', threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="min-h-screen flex flex-col bg-rose-gradient">
+    <div className="min-h-screen flex flex-col bg-[#FFF9FC]">
       <Navbar />
 
       <main className="flex-grow relative">
@@ -70,7 +89,7 @@ function App() {
 
       {confirmation && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#4A2E35]/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#29232B]/60 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setConfirmation(null)}

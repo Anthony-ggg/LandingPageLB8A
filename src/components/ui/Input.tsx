@@ -13,7 +13,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={id}
-            className="block text-sm font-medium text-[#4A2E35] mb-1.5"
+            className="block text-sm font-medium text-charcoal mb-1.5"
           >
             {label}
           </label>
@@ -22,16 +22,16 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={id}
           className={cn(
-            'flex h-10 w-full rounded-md border border-[#F0E2DE] bg-white px-3 py-2 text-sm text-[#4A2E35] placeholder:text-[#C9B7BD]',
-            'focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-transparent',
-            'disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-[#FDF2F0]',
-            error && 'border-[#C5A059]/40 focus:ring-[#C5A059] focus:border-[#C5A059]',
+            'flex h-10 w-full rounded-md border border-lavender/60 bg-white px-3 py-2 text-sm text-charcoal placeholder:text-text-muted',
+            'focus:outline-none focus:ring-2 focus:ring-mauve focus:border-transparent',
+            'disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-lavender/20',
+            error && 'border-mauve/30 focus:ring-mauve focus:border-mauve',
             className
           )}
           {...props}
         />
         {error && (
-          <p className="mt-1.5 text-sm text-[#C5A059]">{error}</p>
+          <p className="mt-1.5 text-sm text-mauve">{error}</p>
         )}
       </div>
     );

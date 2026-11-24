@@ -10,16 +10,16 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'brand', size = 'md', disabled, asChild, children, ...props }, ref) => {
     const base =
-      'inline-flex items-center justify-center gap-2 rounded font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
+      'inline-flex items-center justify-center gap-2 rounded font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-mauve focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
 
     const variants = {
       brand:
-        'bg-[#C5A059] text-white hover:bg-[#B5904A] active:bg-[#A5823C] shadow-sm',
+        'bg-mauve text-white hover:bg-plum active:bg-[#734866] shadow-sm',
       outline:
-        'border border-[#F0E2DE] bg-white text-[#4A2E35] hover:bg-[#FDF2F0] active:bg-[#F3E8D9]',
+        'border border-lavender/60 bg-white text-charcoal hover:bg-[#FFF9FC] active:bg-lavender/20',
       ghost:
-        'bg-transparent text-[#8E6B73] hover:bg-[#FDF2F0] active:bg-[#F3E8D9]',
-      text: 'bg-transparent text-[#C5A059] hover:underline active:opacity-70',
+        'bg-transparent text-text-muted hover:bg-[#FFF9FC] active:bg-lavender/20',
+      text: 'bg-transparent text-mauve hover:underline active:opacity-70',
     };
 
     const sizes = {

@@ -39,7 +39,7 @@ export function StarRating({
             aria-label={`${n} estrellas`}
             className={cn(
               sizes[size],
-              'text-[#F0E2DE] transition-colors',
+              'text-lavender/40 transition-colors',
               !readOnly && 'hover:text-[#D4AF37] active:scale-95',
               filled && 'text-[#D4AF37]'
             )}

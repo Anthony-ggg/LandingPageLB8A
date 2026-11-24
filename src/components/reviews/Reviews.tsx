@@ -20,12 +20,12 @@ export function Reviews() {
       rating: data.rating,
       demo: true,
     };
-    setLocalTestimonials((prev) => [item, ...prev]);
+    setLocalTestimonials((prev: Testimonial[]) => [item, ...prev]);
     setOpen(false);
   };
 
   return (
-    <section id="opiniones" className="bg-[#FDF2F0]">
+    <section id="opiniones" className="bg-lavender/30">
       <SectionContainer>
         <SectionHeader
           title="Opiniones"
@@ -33,8 +33,8 @@ export function Reviews() {
         />
 
         <div className="grid md:grid-cols-3 gap-6">
-          {localTestimonials.map((t) => (
-            <ReviewCard key={t.id} testimonial={t} />
+          {localTestimonials.map((t, index) => (
+            <ReviewCard key={t.id} testimonial={t} revealDelay={index + 1} />
           ))}
         </div>
 
@@ -50,7 +50,7 @@ export function Reviews() {
           </Button>
         </div>
 
-        <p className="text-xs text-[#C9B7BD] text-center mt-8 max-w-xs mx-auto">
+        <p className="text-xs text-text-muted text-center mt-8 max-w-xs mx-auto">
           En la versión definitiva, los comentarios podrán requerir moderación
           antes de publicarse públicamente.
         </p>
@@ -65,33 +65,33 @@ export function Reviews() {
   );
 }
 
-function ReviewCard({ testimonial }: { testimonial: Testimonial }) {
+function ReviewCard({ testimonial, revealDelay = 1 }: { testimonial: Testimonial; revealDelay?: number }) {
   return (
-    <div className="rounded-xl border border-[#F0E2DE] bg-white p-6 shadow-sm">
+    <div className={`reveal reveal-delay-${revealDelay} rounded-xl border border-lavender/60 bg-white p-6 shadow-sm`}>
       <div className="flex items-center gap-2 mb-3">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star
             key={i}
-            className={i < testimonial.rating ? 'text-[#D4AF37]' : 'text-[#F0E2DE]'}
+            className={i < testimonial.rating ? 'text-[#D4AF37]' : 'text-lavender/40'}
             size={18}
             fill={i < testimonial.rating ? 'currentColor' : 'none'}
             stroke={i < testimonial.rating ? 'none' : 'currentColor'}
           />
         ))}
-        <span className="ml-auto text-xs font-semibold text-[#C5A059] uppercase tracking-wider">
+        <span className="ml-auto text-xs font-semibold text-mauve uppercase tracking-wider">
           Demo
         </span>
       </div>
-      <p className="text-sm text-[#8E6B73] leading-relaxed mb-4">
+      <p className="text-sm text-text-muted leading-relaxed mb-4">
         "{testimonial.comment}"
       </p>
-      <div className="flex items-center gap-2 pt-3 border-t border-[#F0E2DE]">
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3E8D9] text-[#C5A059] font-medium text-sm">
+      <div className="flex items-center gap-2 pt-3 border-t border-lavender/40">
+        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-lavender/30 text-mauve font-medium text-sm">
           {testimonial.name.split(' ').map((p: string) => p[0]).join('')}
         </div>
         <div>
-          <p className="text-sm font-semibold text-[#4A2E35]">{testimonial.name}</p>
-          <p className="text-xs text-[#C9B7BD]">Vista previa · Demo</p>
+          <p className="text-sm font-semibold text-charcoal">{testimonial.name}</p>
+          <p className="text-xs text-text-muted">Vista previa · Demo</p>
         </div>
       </div>
     </div>
@@ -147,22 +147,22 @@ function ReviewModal({
           required
         />
         <div className="w-full">
-          <label className="block text-sm font-medium text-[#4A2E35] mb-2">
+          <label className="block text-sm font-medium text-charcoal mb-2">
             Calificación
           </label>
           <StarRating
             value={form.rating}
             onChange={(v: number) => setForm({ ...form, rating: v })}
           />
-          {errors.rating && <p className="mt-1 text-sm text-[#C5A059]">{errors.rating}</p>}
+          {errors.rating && <p className="mt-1 text-sm text-mauve">{errors.rating}</p>}
         </div>
         <div className="w-full">
-          <label htmlFor="review-comment" className="block text-sm font-medium text-[#4A2E35] mb-1.5">
+          <label htmlFor="review-comment" className="block text-sm font-medium text-charcoal mb-1.5">
             Comentario
           </label>
           <textarea
             id="review-comment"
-            className="flex h-20 w-full rounded-md border border-[#F0E2DE] bg-white px-3 py-2 text-sm text-[#4A2E35] focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-transparent"
+            className="flex h-20 w-full rounded-md border border-lavender/60 bg-white px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-mauve focus:border-transparent"
             value={form.comment}
             onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
             setForm({ ...form, comment: e.target.value })
@@ -170,9 +170,9 @@ function ReviewModal({
             rows={3}
             placeholder="Cuéntanos tu experiencia..."
           />
-          {errors.comment && <p className="mt-1 text-sm text-[#C5A059]">{errors.comment}</p>}
+          {errors.comment && <p className="mt-1 text-sm text-mauve">{errors.comment}</p>}
         </div>
-        <div className="flex items-start gap-2 text-xs text-[#C9B7BD] mt-2">
+        <div className="flex items-start gap-2 text-xs text-text-muted mt-2">
           <AlertCircleIcon size={14} className="mt-1.5" />
           <p>
             Comentario de demostración. No se envía a ningún servidor ni se
@@ -183,7 +183,7 @@ function ReviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 rounded-md border border-[#F0E2DE] bg-white text-[#4A2E35] text-sm font-medium hover:bg-[#FDF2F0] transition-colors"
+            className="flex-1 px-4 py-2.5 rounded-md border border-lavender/60 bg-white text-charcoal text-sm font-medium hover:bg-lavender/40 transition-colors"
           >
             Cancelar
           </button>

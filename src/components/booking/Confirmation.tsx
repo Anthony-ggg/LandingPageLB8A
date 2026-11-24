@@ -23,32 +23,32 @@ export function Confirmation({
 }: ConfirmationProps) {
   return (
     <div className="max-w-md mx-auto">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F3E8D9] text-[#C5A059] mb-6 mx-auto">
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-lavender/30 text-mauve mb-6 mx-auto">
         <CheckCircle2 size="28" />
       </div>
-      <h2 className="text-2xl font-bold text-[#4A2E35] text-center mb-2">
+      <h2 className="text-2xl font-bold text-charcoal text-center mb-2">
         Solicitud recibida (demo)
       </h2>
-      <p className="text-[#8E6B73] text-center mb-8">
+      <p className="text-text-muted text-center mb-8">
         Hemos recibido tu solicitud de tutoría. Esta es una confirmación de
         demostración; no se genera una reserva real.
       </p>
 
-      <div className="rounded-xl border border-[#F0E2DE] bg-white p-6 shadow-sm mb-8 space-y-4">
+      <div className="rounded-xl border border-lavender/60 bg-white p-6 shadow-sm mb-8 space-y-4">
         <Row icon={<ClockAsIcon size="20" />} label="Estudiante" value={data.fullName} />
-        <Row icon={<ClockAsIcon size="20" className="text-[#8E6B73]" />} label="Correo" value={data.email} />
+        <Row icon={<ClockAsIcon size="20" className="text-text-muted" />} label="Correo" value={data.email} />
         <Row icon={<GlobeAsIcon size="20" />} label="Tipo de tutoría" value={data.serviceName} />
-        <Row icon={<CalendarAsIcon size="20" className="text-[#8E6B73]" />} label="Fecha y hora (Madrid)" value={data.madridDateTime} />
-        <Row icon={<LocalAsIcon size="20" className="text-[#8E6B73]" />} label="Tu hora local" value={data.localDateTime} />
+        <Row icon={<CalendarAsIcon size="20" className="text-text-muted" />} label="Fecha y hora (Madrid)" value={data.madridDateTime} />
+        <Row icon={<LocalAsIcon size="20" className="text-text-muted" />} label="Tu hora local" value={data.localDateTime} />
         {data.message && (
           <div>
-            <p className="text-sm font-semibold text-[#4A2E35]">Mensaje</p>
-            <p className="text-sm text-[#8E6B73]">{data.message}</p>
+            <p className="text-sm font-semibold text-charcoal">Mensaje</p>
+            <p className="text-sm text-text-muted">{data.message}</p>
           </div>
         )}
       </div>
 
-      <div className="flex items-start gap-2 text-xs text-[#C9B7BD] mb-8">
+      <div className="flex items-start gap-2 text-xs text-text-muted mb-8">
         <AlertAsIcon size="14" className="mt-1.5" />
         <p>
           Los datos solo se mantienen en la memoria del navegador durante esta
@@ -78,8 +78,8 @@ function Row({ icon, label, value }: { icon: React.ReactNode; label: string; val
     <div className="flex items-start gap-3">
       <div className="flex items-center mt-0.5">{icon}</div>
       <div>
-        <p className="text-sm font-semibold text-[#4A2E35]">{label}</p>
-        <p className="text-sm text-[#8E6B73]">{value}</p>
+        <p className="text-sm font-semibold text-charcoal">{label}</p>
+        <p className="text-sm text-text-muted">{value}</p>
       </div>
     </div>
   );

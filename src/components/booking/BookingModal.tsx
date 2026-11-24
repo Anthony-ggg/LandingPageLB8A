@@ -131,7 +131,7 @@ export function BookingModal({
             id="serviceId"
             value={form.serviceId}
             onChange={handleChange('serviceId')}
-            className="flex h-10 w-full rounded-md border border-[#F0E2DE] bg-white px-3 py-2 text-sm text-[#4A2E35] focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-transparent disabled:opacity-50"
+            className="flex h-10 w-full rounded-md border border-lavender/60 bg-white px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-mauve focus:border-transparent disabled:opacity-50"
           >
             {SERVICES.map((s) => (
               <option key={s.id} value={s.id}>
@@ -148,12 +148,12 @@ export function BookingModal({
         </div>
 
         <div className="w-full">
-          <label htmlFor="message" className="block text-sm font-medium text-[#4A2E35] mb-1.5">
+          <label htmlFor="message" className="block text-sm font-medium text-charcoal mb-1.5">
             Mensaje opcional
           </label>
           <textarea
             id="message"
-            className="flex h-20 w-full rounded-md border border-[#F0E2DE] bg-white px-3 py-2 text-sm text-[#4A2E35] focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-transparent"
+            className="flex h-20 w-full rounded-md border border-lavender/60 bg-white px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-mauve focus:border-transparent"
             value={form.message}
             onChange={handleChange('message')}
             rows={3}
@@ -161,20 +161,20 @@ export function BookingModal({
           />
         </div>
 
-        <div className="pt-4 rounded-xl border border-[#F0E2DE] bg-[#FDF2F0] p-5">
+        <div className="pt-4 rounded-xl border border-lavender/60 bg-lavender/20 p-5">
           <div className="flex items-start gap-3">
-            <ClockIcon size={18} className="text-[#C5A059] mt-0.5" />
+            <ClockIcon size={18} className="text-mauve mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-[#4A2E35]">Fecha y hora (Madrid)</p>
-              <p className="text-sm text-[#8E6B73]">{slot.title}</p>
-              <p className="text-sm text-[#8E6B73]">{formatDateTime(instant, 'Europe/Madrid')}</p>
+              <p className="text-sm font-semibold text-charcoal">Fecha y hora (Madrid)</p>
+              <p className="text-sm text-text-muted">{slot.title}</p>
+              <p className="text-sm text-text-muted">{formatDateTime(instant, 'Europe/Madrid')}</p>
             </div>
           </div>
           <div className="flex items-start gap-3 mt-3">
-            <GlobeIcon size={18} className="text-[#8E6B73] mt-0.5" />
+            <GlobeIcon size={18} className="text-text-muted mt-0.5" />
             <div>
-              <p className="text-sm font-semibold text-[#4A2E35]">Tu hora local</p>
-              <p className="text-sm text-[#8E6B73]">
+              <p className="text-sm font-semibold text-charcoal">Tu hora local</p>
+              <p className="text-sm text-text-muted">
                 {formatDateTime(instant, timezone)}
                 {dateChanged ? ' (fecha local distinta)' : ''}
               </p>
@@ -182,7 +182,7 @@ export function BookingModal({
           </div>
         </div>
 
-        <div className="flex items-start gap-2 text-xs text-[#C9B7BD] mt-4">
+        <div className="flex items-start gap-2 text-xs text-text-muted mt-4">
           <AlertCircle size={14} className="mt-1.5" />
           <p>
             Este es un prototipo de demostración. Al enviar, la solicitud no
@@ -194,7 +194,7 @@ export function BookingModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 rounded-md border border-[#F0E2DE] bg-white text-[#4A2E35] text-sm font-medium hover:bg-[#FDF2F0] transition-colors"
+            className="flex-1 px-4 py-2.5 rounded-md border border-lavender/60 bg-white text-charcoal text-sm font-medium hover:bg-lavender/20 transition-colors"
           >
             Volver al calendario
           </button>

@@ -32,11 +32,11 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={cn('text-center max-w-3xl mx-auto mb-16 md:mb-20', className)}>
-      <h2 className="text-3xl md:text-4xl font-bold text-[#4A2E35] tracking-tight mb-4">
+      <h2 className="text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-4 font-serif">
         {title}
       </h2>
       {description && (
-        <p className="text-lg text-[#8E6B73]">{description}</p>
+        <p className="text-lg text-text-muted">{description}</p>
       )}
     </div>
   );

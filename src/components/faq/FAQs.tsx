@@ -14,12 +14,13 @@ export function FAQs() {
           description="Respuestas a las dudas más comunes sobre las tutorías y la agenda."
         />
         <div className="max-w-2xl mx-auto space-y-3">
-          {FAQS.map((faq) => (
+          {FAQS.map((faq, index) => (
             <FAQItem
               key={faq.id}
               faq={faq}
               isOpen={openId === faq.id}
               onToggle={() => setOpenId(openId === faq.id ? null : faq.id)}
+              revealDelay={index + 1}
             />
           ))}
         </div>
@@ -32,31 +33,33 @@ function FAQItem({
   faq,
   isOpen,
   onToggle,
+  revealDelay = 1,
 }: {
   faq: { id: string; question: string; answer: string };
   isOpen: boolean;
   onToggle: () => void;
+  revealDelay?: number;
 }) {
   return (
-    <div className="rounded-xl border border-[#F0E2DE] bg-white shadow-sm overflow-hidden">
+    <div className={`reveal reveal-delay-${revealDelay} rounded-xl border border-lavender/60 bg-white shadow-sm overflow-hidden`}>
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center justify-between px-6 py-4 text-left transition-bg hover:bg-[#FDF2F0]"
+        className="flex w-full items-center justify-between px-6 py-4 text-left transition-bg hover:bg-[#FFF9FC]"
         aria-expanded={isOpen}
         aria-controls={`faq-${faq.id}`}
       >
-        <HelpCircle size={18} className="mr-3 text-[#8E6B73] flex-shrink-0" />
-        <span className="flex-1 text-sm font-semibold text-[#4A2E35] leading-tight">
+        <HelpCircle size={18} className="mr-3 text-text-muted flex-shrink-0" />
+        <span className="flex-1 text-sm font-semibold text-charcoal leading-tight">
           {faq.question}
         </span>
         <ChevronDown size={16} className={cnRotate(isOpen)} />
       </button>
       <div
         id={`faq-${faq.id}`}
-        className={`border-t border-[#F0E2DE] px-6 pb-4 transition-all ${isOpen ? '' : 'max-h-0 opacity-0 overflow-hidden mt-0'}`}
+        className={`border-t border-lavender/40 px-6 pb-4 transition-all ${isOpen ? '' : 'max-h-0 opacity-0 overflow-hidden mt-0'}`}
       >
-        <p className="text-sm text-[#8E6B73] leading-relaxed">{faq.answer}</p>
+        <p className="text-sm text-text-muted leading-relaxed">{faq.answer}</p>
       </div>
     </div>
   );

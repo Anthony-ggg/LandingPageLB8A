@@ -1,31 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta Jossbell: rosas suaves con degradados y dorado sutil */
-  --color-ink: #4A2E35;            /* rosa vino / frambuesa profundo y sobrio */
-  --color-brand: #C5A059;          /* dorado sutil y fino */
-  --color-brand-hover: #B5904A;
-  --color-brand-active: #A5823C;
-  --color-brand-light: #F3E8D9;    /* fondo muy claro del dorado */
-  --color-green: #5C8A70;          /* verde suave para disponibilidad */
-  --color-green-light: #e8f1ec;
+  /* Paleta Jossbell: rosas elegantes, malva y ciruela */
+  --color-lavender: #EAD9E8;      /* rosa lavanda - fondos claros */
+  --color-powder: #D8B6D2;        /* rosa empolvado - fondos secundarios */
+  --color-mauve: #B77DAE;         /* malva - botones, títulos, destacados */
+  --color-plum: #865477;          /* ciruela suave - acentos oscuros, hover */
+  --color-rose-white: #FFF9FC;    /* blanco rosado - fondos principales */
+  --color-charcoal: #29232B;      /* carbón elegante - texto principal, footer */
 
-  /* Rosas suaves para degradados */
-  --color-rose-soft: #FDF2F0;      /* rosa pastel muy sutil */
-  --color-rose-pale: #FADCD9;      /* rosa pastel un poco más intenso */
-  --color-rose-deep: #3B1F25;      /* rosa vino oscuro / borgoña suave (footer) */
-  --color-rose-deep-hover: #4E2932;
+  /* Tonos derivados */
+  --color-mauve-hover: #a36c99;
+  --color-plum-hover: #734866;
+  --color-charcoal-light: #4a4249;
+  --color-text-muted: #c9b7bd;
+  --color-border: #ead9e8;
 
-  --color-border: #F0E2DE;         /* borde muy suave rosa/tierra claro */
-  --color-text-secondary: #8E6B73;
-  --color-text-muted: #C9B7BD;
+  /* Tipografía */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Poppins', sans-serif;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-
-  --radius-card: 0.75rem;
-  --radius-button: 0.625rem;
+  --radius-card: 1rem;
+  --radius-button: 0.75rem;
 }
 
 @utility container {
@@ -34,26 +30,84 @@
   max-width: 100%;
 }
 
-/* Utilidades de gradiente rosa suave */
+/* Gradiente rosa suave para el fondo general */
 @utility bg-rose-gradient {
   background: radial-gradient(
-    ellipse 80% 60% at 50% 30%,
-    #FFFFFF 0%,
-    #FDF2F0 45%,
-    #FADCD9 100%
+    ellipse 70% 50% at 50% 20%,
+    #FFF9FC 0%,
+    #EAD9E8 40%,
+    #D8B6D2 100%
   );
 }
 
-@utility glow-rose {
-  box-shadow: 0 0 40px rgba(253, 242, 240, 0.7), 0 0 90px rgba(250, 220, 217, 0.5);
+/* Resplandor difuminado rosado */
+@utility glow-powder {
+  box-shadow: 0 0 50px rgba(216, 182, 210, 0.5), 0 0 100px rgba(234, 217, 232, 0.4);
 }
 
-@utility border-gold {
-  border-color: #C5A059;
+@utility border-mauve {
+  border-color: #B77DAE;
 }
 
-@utility focus-gold {
-  focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-[#C5A059];
+@utility focus-mauve {
+  focus:outline-none focus:ring-2 focus:ring-[#B77DAE] focus:border-[#B77DAE];
+}
+
+/* Animación de aparición progresiva (scroll reveal) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 {
+  transition-delay: 0.15s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.3s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.45s;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
 }
 
 @layer base {
@@ -61,14 +115,78 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white text-ink antialiased bg-rose-gradient;
+    @apply bg-rose-white text-charcoal antialiased bg-rose-gradient;
     font-family: var(--font-sans);
     line-height: 1.6;
     min-height: 100vh;
   }
   h1, h2, h3, h4 {
-    line-height: 1.25;
-    font-weight: 600;
-    color: var(--color-ink);
+    font-family: var(--font-serif);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--color-charcoal);
+  }
+  .text-plum {
+    color: #865477;
+  }
+  .text-mauve {
+    color: #B77DAE;
+  }
+  .bg-plum {
+    background-color: #865477;
+  }
+  .bg-mauve {
+    background-color: #B77DAE;
+  }
+  .bg-charcoal {
+    background-color: #29232B;
+  }
+  .bg-rose-white {
+    background-color: #FFF9FC;
+  }
+  .bg-lavender {
+    background-color: #EAD9E8;
+  }
+  .bg-powder {
+    background-color: #D8B6D2;
+  }
+  .border-rose-white {
+    border-color: #FFF9FC;
+  }
+  .border-lavender {
+    border-color: #EAD9E8;
+  }
+  .border-powder {
+    border-color: #D8B6D2;
+  }
+  .border-mauve-soft {
+    border-color: #E0C3DA;
+  }
+  .text-charcoal {
+    color: #29232B;
+  }
+  .text-plum-soft {
+    color: #865477;
+  }
+  .text-mauve-soft {
+    color: #B77DAE;
+  }
+  .text-powder {
+    color: #D8B6D2;
+  }
+  .text-lavender {
+    color: #EAD9E8;
+  }
+  .text-muted {
+    color: #c9b7bd;
+  }
+  .hover\:text-mauve:hover {
+    color: #B77DAE;
+  }
+  .hover\:bg-mauve:hover {
+    background-color: #B77DAE;
+  }
+  .hover\:bg-plum:hover {
+    background-color: #865477;
   }
 }

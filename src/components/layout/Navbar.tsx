@@ -56,7 +56,7 @@ export function Navbar() {
   }, [scrollToSection]);
 
   return (
-    <nav className="fixed top-0 z-50 w-full border-b border-[#F0E2DE]/40 bg-[#FFFFFF]/80 shadow-[0_2px_15px_rgba(74,46,53,0.05)] backdrop-blur-xl">
+    <nav className="fixed top-0 z-50 w-full border-b border-lavender/60 bg-[#FFF9FC]/80 shadow-[0_2px_15px_rgba(41,35,43,0.04)] backdrop-blur-xl">
 
       <div className="container mx-auto flex h-[76px] items-center justify-between px-4 md:px-6">
 
@@ -66,22 +66,22 @@ export function Navbar() {
           onClick={() => scrollToSection('inicio')}
           className="group flex items-center gap-3"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#F0E2DE] bg-[#FDF2F0] text-[#C5A059] transition-all duration-300 group-hover:bg-[#F3E8D9]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-lavender/80 bg-[#FFF9FC] text-mauve transition-all duration-300 group-hover:bg-lavender/40">
             <Sparkles size={19} strokeWidth={1.7} />
           </div>
 
           <div className="flex flex-col items-start">
-            <span className="text-xl font-semibold tracking-tight text-[#4A2E35]">
+            <span className="text-xl font-semibold tracking-tight text-charcoal font-serif">
               Jossbell
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#C5A059]">
+            <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-mauve">
               Tutorías de español
             </span>
           </div>
         </button>
 
         {/* Navegación escritorio */}
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
 
@@ -92,10 +92,10 @@ export function Navbar() {
                 onClick={() => scrollToSection(link.id)}
                 className={cn(
                   'relative py-2 text-[13px] font-medium transition-colors duration-300',
-                  'after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-[#C5A059] after:transition-all after:duration-300',
+                  'after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-mauve after:transition-all after:duration-300',
                   isActive
-                    ? 'text-[#C5A059] after:w-full'
-                    : 'text-[#4A2E35]/80 after:w-0 hover:text-[#C5A059] hover:after:w-full'
+                    ? 'text-mauve after:w-full'
+                    : 'text-charcoal/80 after:w-0 hover:text-mauve hover:after:w-full'
                 )}
               >
                 {link.label}
@@ -106,7 +106,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={scrollToCalendar}
-            className="ml-2 rounded-full border border-[#C5A059] bg-[#C5A059] px-6 py-2.5 text-xs font-semibold tracking-wide text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B5904A] hover:bg-[#B5904A] hover:shadow-md"
+            className="ml-2 rounded-full border border-mauve bg-mauve px-6 py-2.5 text-xs font-semibold tracking-wide text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-plum hover:bg-plum hover:shadow-md"
           >
             Reservar tutoría
           </button>
@@ -116,7 +116,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="rounded-xl border border-[#F0E2DE] bg-white p-2.5 text-[#4A2E35] transition-colors hover:bg-[#FDF2F0] lg:hidden"
+          className="rounded-xl border border-lavender/80 bg-[#FFF9FC] p-2.5 text-charcoal transition-colors hover:bg-lavender/40 lg:hidden"
           aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={mobileOpen}
         >
@@ -129,12 +129,12 @@ export function Navbar() {
         className={cn(
           'grid overflow-hidden transition-all duration-300 ease-in-out lg:hidden',
           mobileOpen
-            ? 'grid-rows-[1fr] border-t border-[#F0E2DE]'
+            ? 'grid-rows-[1fr] border-t border-lavender/60'
             : 'grid-rows-[0fr]'
         )}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="bg-[#FFFFFF] px-5 py-4">
+          <div className="bg-[#FFF9FC] px-5 py-4">
             <div className="space-y-1">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
@@ -147,8 +147,8 @@ export function Navbar() {
                     className={cn(
                       'block w-full rounded-xl px-4 py-3 text-left text-sm font-medium transition-colors duration-300',
                       isActive
-                        ? 'bg-[#FDF2F0] text-[#C5A059]'
-                        : 'text-[#4A2E35]/80 hover:bg-[#FDF2F0]'
+                        ? 'bg-lavender/40 text-mauve'
+                        : 'text-charcoal/80 hover:bg-lavender/40'
                     )}
                   >
                     {link.label}
@@ -160,7 +160,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={scrollToCalendar}
-              className="mt-4 w-full rounded-xl bg-[#C5A059] px-4 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#B5904A]"
+              className="mt-4 w-full rounded-xl bg-mauve px-4 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-plum"
             >
               Reservar tutoría
             </button>

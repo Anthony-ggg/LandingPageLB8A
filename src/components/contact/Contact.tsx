@@ -31,7 +31,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contacto" className="bg-[#FDF2F0]">
+    <section id="contacto" className="bg-[#FFF9FC]">
       <SectionContainer>
         <SectionHeader
           title="Contacto"
@@ -40,20 +40,20 @@ export function Contact() {
 
         <div className="grid md:grid-cols-3 gap-12">
           <div className="md:col-span-1 space-y-6">
-            <div className="rounded-xl border border-[#F0E2DE] bg-white p-6 shadow-sm">
-              <h3 className="text-base font-bold text-[#4A2E35] mb-3">Escríbeme</h3>
-              <p className="text-sm text-[#8E6B73] leading-relaxed">
+            <div className="rounded-xl border border-lavender/60 bg-white p-6 shadow-sm">
+              <h3 className="text-base font-bold text-charcoal mb-3">Escríbeme</h3>
+              <p className="text-sm text-text-muted leading-relaxed">
                 Formulario de contacto simulado. Los datos no se envían a ningún servidor.
               </p>
             </div>
             <div className="space-y-4">
               <ContactItem icon={<Mail size={18} />}>
-                <span className="font-medium text-[#4A2E35]">Correo electrónico</span>
-                <span className="text-sm text-[#8E6B73] block mt-1">{CONTACT_INFO.email}</span>
+                <span className="font-medium text-charcoal">Correo electrónico</span>
+                <span className="text-sm text-text-muted block mt-1">{CONTACT_INFO.email}</span>
               </ContactItem>
               <ContactItem icon={<Smartphone size={18} />}>
-                <span className="font-medium text-[#4A2E35]">WhatsApp</span>
-                <a href={CONTACT_INFO.whatsapp} className="text-sm text-[#C5A059] hover:text-[#B5904A] hover:underline transition-colors">
+                <span className="font-medium text-charcoal">WhatsApp</span>
+                <a href={CONTACT_INFO.whatsapp} className="text-sm text-mauve hover:text-plum hover:underline transition-colors">
                   Escribir por WhatsApp
                 </a>
               </ContactItem>
@@ -64,7 +64,7 @@ export function Contact() {
             {status === 'success' ? (
               <ConfirmationContact onReset={() => setStatus('idle')} />
             ) : (
-              <form onSubmit={handleSubmit} className="rounded-xl border border-[#F0E2DE] bg-white p-8 md:p-10 shadow-sm space-y-5">
+              <form onSubmit={handleSubmit} className="reveal reveal-delay-1 rounded-xl border border-lavender/60 bg-white p-8 md:p-10 shadow-sm space-y-5">
                 <div className="grid md:grid-cols-2 gap-5">
                   <Input
                     label="Nombre"
@@ -85,18 +85,18 @@ export function Contact() {
                   />
                 </div>
                 <div className="w-full">
-                  <label htmlFor="message" className="block text-sm font-medium text-[#4A2E35] mb-1.5">
+                  <label htmlFor="message" className="block text-sm font-medium text-charcoal mb-1.5">
                     Mensaje
                   </label>
                   <textarea
                     id="message"
-                    className="flex h-24 w-full rounded-md border border-[#F0E2DE] bg-white px-3 py-2 text-sm text-[#4A2E35] focus:outline-none focus:ring-2 focus:ring-[#C5A059] focus:border-transparent"
+                    className="flex h-24 w-full rounded-md border border-lavender/60 bg-white px-3 py-2 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-mauve focus:border-transparent"
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     rows={4}
                     placeholder="Cuéntame en qué puedo ayudarte..."
                   />
-                  {errors.message && <p className="mt-1 text-sm text-[#C5A059]">{errors.message}</p>}
+                  {errors.message && <p className="mt-1 text-sm text-mauve">{errors.message}</p>}
                 </div>
                 <Button type="submit" variant="brand" disabled={status === 'submitting'}>
                   {status === 'submitting' ? 'Enviando...' : (
@@ -118,7 +118,7 @@ export function Contact() {
 function ContactItem({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="flex items-center rounded-md bg-[#F3E8D9] text-[#C5A059] p-2">
+      <div className="flex items-center rounded-md bg-lavender/30 text-mauve p-2">
         {icon}
       </div>
       {children}
@@ -128,12 +128,12 @@ function ContactItem({ icon, children }: { icon: React.ReactNode; children: Reac
 
 function ConfirmationContact({ onReset }: { onReset: () => void }) {
   return (
-    <div className="rounded-xl border border-[#F0E2DE] bg-white p-8 md:p-10 shadow-sm text-center space-y-4">
-      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F3E8D9] text-[#C5A059] mx-auto mb-2">
+    <div className="rounded-xl border border-lavender/60 bg-white p-8 md:p-10 shadow-sm text-center space-y-4">
+      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-lavender/30 text-mauve mx-auto mb-2">
         <Send size={20} />
       </div>
-      <h3 className="text-lg font-bold text-[#4A2E35]">Mensaje enviado (demo)</h3>
-      <p className="text-sm text-[#8E6B73]">
+      <h3 className="text-lg font-bold text-charcoal">Mensaje enviado (demo)</h3>
+      <p className="text-sm text-text-muted">
         Gracias por escribir. Esta es una confirmación simulada: el mensaje no se envía realmente.
       </p>
       <Button type="button" variant="outline" size="sm" onClick={onReset}>
