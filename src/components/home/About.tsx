@@ -115,11 +115,11 @@ export function About() {
 
               {/* Introducción */}
               <p className="text-base md:text-lg text-[#6b5f68] leading-[1.9] max-w-xl">
-                Soy Jossbell, tutora basada en España. Acompaño a estudiantes de
+                Profesora de español. Acompaño a estudiantes de
                 distintos países en su proceso de aprendizaje, ofreciendo
                 tutorías online adaptadas a sus necesidades, nivel y objetivos.
-                Creo que aprender un idioma va mucho más allá de memorizar
-                palabras: es crear un espacio de confianza donde puedas
+                Aprender un idioma va mucho más allá de memorizar
+                palabras y reglas: es crear un espacio de confianza donde puedas
                 desarrollar tus habilidades y avanzar con seguridad.
               </p>
 
@@ -143,9 +143,7 @@ export function About() {
                     </h4>
 
                     <p className="text-sm text-[#766b73] leading-relaxed">
-                      Una apasionada por la enseñanza que comparte
-                      conocimientos y acompaña procesos educativos con
-                      cercanía y dedicación.
+                      Una profesora cercana y apasionada por el idioma, con mirada abierta entre España y Latinoamérica para ayudarte a entender el español tal como se vive.
                     </p>
 
                   </div>
@@ -168,9 +166,7 @@ export function About() {
                     </h4>
 
                     <p className="text-sm text-[#766b73] leading-relaxed">
-                      Cada estudiante es diferente. Mis clases se adaptan a tu
-                      ritmo, nivel y objetivos, con un enfoque práctico y
-                      personalizado.
+                      Aprender español también puede ser divertido. Clases dinamicas, prácticas y a tu medida, pensadas para que avances desde tu base actual hacia tus metas reales.
                     </p>
 
                   </div>
@@ -193,8 +189,7 @@ export function About() {
                     </h4>
 
                     <p className="text-sm text-[#766b73] leading-relaxed">
-                      Que descubras todo tu potencial, ganes seguridad y
-                      disfrutes cada avance en tu aprendizaje del español.
+                      Acompañarte con caridad y paciencia para que ganes seguridad al expresarte, disfrutes cada proceso y alcances tus objetivos.
                     </p>
 
                   </div>

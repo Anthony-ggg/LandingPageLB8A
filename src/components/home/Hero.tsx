@@ -20,7 +20,7 @@ export function Hero() {
 
             <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mauve text-white text-xs font-semibold uppercase tracking-wider shadow-sm">
               <Clock size={14} className="text-[#FFF9FC]" />
-              Tutorías personalizadas online
+              ESPAÑOL PARA EL MUNDO REAL
             </div>
 
             <div>
@@ -33,9 +33,9 @@ export function Hero() {
               </h1>
 
               <p className="text-lg md:text-xl text-text-muted leading-relaxed max-w-lg mt-6">
-                Me apasiona compartir conocimientos, acompañar procesos
-                educativos y ayudar a cada estudiante a descubrir todo su
-                potencial.
+                Te acompaño paso a paso para que hables sin miedo,
+                entiendas el idioma en situaciones reales y avances
+                a tu propio ritmo, desde cualquier parte del mundo.
               </p>
 
               {/* Buttons */}
@@ -50,7 +50,7 @@ export function Hero() {
                       ?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
-                  Conoce mis tutorías <ArrowRight size={18} className="ml-2" />
+                  Reserva tu clase <ArrowRight size={18} className="ml-2" />
                 </Button>
 
                 <Button

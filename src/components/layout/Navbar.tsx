@@ -72,10 +72,10 @@ export function Navbar() {
 
           <div className="flex flex-col items-start">
             <span className="text-xl font-semibold tracking-tight text-charcoal font-serif">
-              Jossbell
+              Hablemos con Joss
             </span>
             <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-mauve">
-              Tutorías de español
+              Tu voz, tu español
             </span>
           </div>
         </button>
