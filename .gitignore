@@ -22,3 +22,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files (never commit real credentials)
+.env
+.env.local
+.env.*.local
+
+# Firebase service account credentials (never commit)
+serviceAccount*.json
+*.service-account.json
+
+# Firebase emulator data
+.firebase/
+.emulator
+
+# OS files
+Thumbs.db

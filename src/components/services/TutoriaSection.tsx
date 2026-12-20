@@ -136,8 +136,7 @@ export function TutoriaSection({
           </div>
 
           <p className="mx-auto mt-12 max-w-lg text-center text-xs leading-6 text-text-muted">
-            Los servicios y contenidos son provisionales y tienen fines de
-            demostración. Consulta la disponibilidad para conocer más detalles.
+            Consulta la disponibilidad para conocer más detalles sobre cada tutoría.
           </p>
         </div>
       </SectionContainer>

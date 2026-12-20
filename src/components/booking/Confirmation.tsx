@@ -27,11 +27,10 @@ export function Confirmation({
         <CheckCircle2 size="28" />
       </div>
       <h2 className="text-2xl font-bold text-charcoal text-center mb-2">
-        Solicitud recibida (demo)
+        ¡Solicitud recibida!
       </h2>
       <p className="text-text-muted text-center mb-8">
-        Hemos recibido tu solicitud de tutoría. Esta es una confirmación de
-        demostración; no se genera una reserva real.
+        Hemos recibido tu solicitud de tutoría. Nos pondremos en contacto contigo pronto.
       </p>
 
       <div className="rounded-xl border border-lavender/60 bg-white p-6 shadow-sm mb-8 space-y-4">

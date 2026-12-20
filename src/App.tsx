@@ -1,115 +1,179 @@
-import { useState, useCallback, useEffect } from 'react';
-import { detectTimezone } from '@/lib/timeUtils';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Hero } from '@/components/home/Hero';
-import { About } from '@/components/home/About';
-import { TutoriaSection } from '@/components/services/TutoriaSection';
-import { Calendar } from '@/components/booking/Calendar';
-import { BookingModal } from '@/components/booking/BookingModal';
-import { Confirmation } from '@/components/booking/Confirmation';
-import { Reviews } from '@/components/reviews/Reviews';
-import { Contact } from '@/components/contact/Contact';
-import { FAQs } from '@/components/faq/FAQs';
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from '@/contexts/AuthContext';
+import { RouteGuard, GuestRoute } from '@/routes/ProtectedRoute';
+import { AdminLayout } from '@/components/layout/AdminLayout';
+import { StudentLayout } from '@/components/layout/StudentLayout';
+import { LandingPage } from '@/pages/LandingPage';
 
-function App() {
-  const [timezone, setTimezone] = useState<string>(detectTimezone());
+// Lazy-loaded pages
+const LoginPage = React.lazy(() =>
+  import('@/pages/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const RegisterPage = React.lazy(() =>
+  import('@/pages/RegisterPage').then((m) => ({ default: m.RegisterPage }))
+);
+const PendingPage = React.lazy(() =>
+  import('@/pages/PendingPage').then((m) => ({ default: m.PendingPage }))
+);
+const RejectedPage = React.lazy(() =>
+  import('@/pages/RejectedPage').then((m) => ({ default: m.RejectedPage }))
+);
+const SuspendedPage = React.lazy(() =>
+  import('@/pages/SuspendedPage').then((m) => ({ default: m.SuspendedPage }))
+);
+const StudentProfile = React.lazy(() =>
+  import('@/pages/student/StudentProfile').then((m) => ({ default: m.StudentProfile }))
+);
+const AdminDashboard = React.lazy(() =>
+  import('@/pages/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+);
+const AdminRequests = React.lazy(() =>
+  import('@/pages/admin/AdminRequests').then((m) => ({ default: m.AdminRequests }))
+);
+const AdminStudents = React.lazy(() =>
+  import('@/pages/admin/AdminStudents').then((m) => ({ default: m.AdminStudents }))
+);
+const AdminCalendarPage = React.lazy(() =>
+  import('@/pages/admin/AdminCalendar').then((m) => ({ default: m.AdminCalendarPage }))
+);
+const AdminGeneralCalendarPage = React.lazy(() =>
+  import('@/pages/admin/AdminGeneralCalendar').then((m) => ({ default: m.AdminGeneralCalendarPage }))
+);
 
-  // Flujo de reserva simulado
-  const [bookingSlot, setBookingSlot] = useState<any>(null);
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const [confirmation, setConfirmation] = useState<any>(null);
+function AppWithAuth() {
+  const { initialized } = useAuth();
 
-  const handleSlotSelect = useCallback((slot: any) => {
-    setBookingSlot(slot);
-    setBookingOpen(true);
-  }, []);
-
-  const handleConfirm = useCallback((data: any) => {
-    setConfirmation(data);
-    setBookingOpen(false);
-  }, []);
-
-  const scrollTo = useCallback((id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  }, []);
-
-  const handleConsultar = useCallback((_serviceId: string) => {
-    scrollTo('horarios');
-  }, [scrollTo]);
-
-  // Scroll reveal: añade clase 'visible' a elementos con class 'reveal' al hacer scroll
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { rootMargin: '0px 0px -60px 0px', threshold: 0.1 }
-    );
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
+  if (!initialized) {
+    return null;
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9FC]">
-      <Navbar />
+    <BrowserRouter>
+      <Routes>
+        {/* Landing page (public) */}
+        <Route path="/" element={<LandingPage />} />
 
-      <main className="flex-grow relative">
-        <Hero />
-        <About />
-        <TutoriaSection onConsultar={handleConsultar} />
-        <Calendar
-          onSlotSelect={handleSlotSelect}
-          timezone={timezone}
-          onTimezoneChange={setTimezone}
+        {/* Auth pages (guest only) */}
+        <Route
+          path="/login"
+          element={
+            <GuestRoute>
+              <LoginPage />
+            </GuestRoute>
+          }
         />
-        <Reviews />
-        <FAQs />
-        <Contact />
-      </main>
-
-      <Footer />
-
-      {bookingOpen && bookingSlot && (
-        <BookingModal
-          isOpen={bookingOpen}
-          onClose={() => setBookingOpen(false)}
-          slot={bookingSlot}
-          timezone={timezone}
-          onConfirm={handleConfirm}
+        <Route
+          path="/register"
+          element={
+            <GuestRoute>
+              <RegisterPage />
+            </GuestRoute>
+          }
         />
-      )}
 
-      {confirmation && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#29232B]/60 backdrop-blur-sm p-4"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setConfirmation(null)}
-        >
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 md:p-8" onClick={(e) => e.stopPropagation()}>
-            <Confirmation
-              data={confirmation}
-              onBackToCalendar={() => {
-                setConfirmation(null);
-                scrollTo('horarios');
-              }}
-              onRestart={() => {
-                setConfirmation(null);
-                scrollTo('inicio');
-              }}
-            />
-          </div>
-        </div>
-      )}
-    </div>
+        {/* Status pages (auth required, specific status) */}
+        <Route
+          path="/pending"
+          element={
+            <RouteGuard allowedStatuses={['pending']}>
+              <PendingPage />
+            </RouteGuard>
+          }
+        />
+        <Route
+          path="/rejected"
+          element={
+            <RouteGuard allowedStatuses={['rejected']}>
+              <RejectedPage />
+            </RouteGuard>
+          }
+        />
+        <Route
+          path="/suspended"
+          element={
+            <RouteGuard allowedStatuses={['suspended']}>
+              <SuspendedPage />
+            </RouteGuard>
+          }
+        />
+
+        {/* Student pages (approved only) */}
+        <Route
+          path="/mi-perfil"
+          element={
+            <RouteGuard allowedStatuses={['approved']}>
+              <StudentLayout>
+                <StudentProfile />
+              </StudentLayout>
+            </RouteGuard>
+          }
+        />
+
+        {/* Admin pages (admin only) */}
+        <Route
+          path="/admin"
+          element={
+            <RouteGuard requireAdmin>
+              <AdminLayout>
+                <AdminDashboard />
+              </AdminLayout>
+            </RouteGuard>
+          }
+        />
+        <Route
+          path="/admin/solicitudes"
+          element={
+            <RouteGuard requireAdmin>
+              <AdminLayout>
+                <AdminRequests />
+              </AdminLayout>
+            </RouteGuard>
+          }
+        />
+        <Route
+          path="/admin/estudiantes"
+          element={
+            <RouteGuard requireAdmin>
+              <AdminLayout>
+                <AdminStudents />
+              </AdminLayout>
+            </RouteGuard>
+          }
+        />
+        <Route
+          path="/admin/calendario"
+          element={
+            <RouteGuard requireAdmin>
+              <AdminLayout>
+                <AdminCalendarPage />
+              </AdminLayout>
+            </RouteGuard>
+          }
+        />
+        <Route
+          path="/admin/calendario-general"
+          element={
+            <RouteGuard requireAdmin>
+              <AdminLayout>
+                <AdminGeneralCalendarPage />
+              </AdminLayout>
+            </RouteGuard>
+          }
+        />
+
+        {/* Redirects */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppWithAuth />
+    </AuthProvider>
   );
 }
 

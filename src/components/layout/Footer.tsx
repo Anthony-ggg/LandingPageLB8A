@@ -127,18 +127,17 @@ export function Footer() {
             </p>
 
             <div className="flex items-center gap-6 text-xs">
-              <a href="#" className={linkClass}>
-                Privacidad (demo)
+              <a href="#contacto" className={linkClass}>
+                Privacidad
               </a>
 
-              <a href="#" className={linkClass}>
-                Términos (demo)
+              <a href="#contacto" className={linkClass}>
+                Términos
               </a>
             </div>
 
             <p className="max-w-sm text-center text-xs italic leading-5 text-text-muted md:text-right">
-              Prototipo demostrativo. Los formularios y la agenda no generan
-              reservas reales.
+              Tutorías de español personalizadas para estudiantes de todo el mundo.
             </p>
           </div>
         </div>

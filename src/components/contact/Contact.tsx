@@ -8,7 +8,7 @@ import { CONTACT_INFO } from '@/data/contact';
 export function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   const validate = () => {
     const next: { name?: string; email?: string; message?: string } = {};
@@ -20,14 +20,31 @@ export function Contact() {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     setStatus('submitting');
-    setTimeout(() => {
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_INFO.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          _replyto: form.email,
+          _subject: `Nuevo mensaje de ${form.name}`,
+          message: form.message,
+        }),
+      });
+      if (!response.ok) throw new Error('Error al enviar el mensaje');
       setStatus('success');
       setForm({ name: '', email: '', message: '' });
-    }, 800);
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -35,17 +52,11 @@ export function Contact() {
       <SectionContainer>
         <SectionHeader
           title="Contacto"
-          description="¿Tienes dudas? Escríbeme y responderé lo antes posible."
+          description="¿Tienes dudas? Déjame tu mensaje y te responderé lo antes posible."
         />
 
         <div className="grid md:grid-cols-3 gap-12">
           <div className="md:col-span-1 space-y-6">
-            <div className="rounded-xl border border-lavender/60 bg-white p-6 shadow-sm">
-              <h3 className="text-base font-bold text-charcoal mb-3">Escríbeme</h3>
-              <p className="text-sm text-text-muted leading-relaxed">
-                Formulario de contacto simulado. Los datos no se envían a ningún servidor.
-              </p>
-            </div>
             <div className="space-y-4">
               <ContactItem icon={<Mail size={18} />}>
                 <span className="font-medium text-charcoal">Correo electrónico</span>
@@ -62,7 +73,7 @@ export function Contact() {
 
           <div className="md:col-span-2">
             {status === 'success' ? (
-              <ConfirmationContact onReset={() => setStatus('idle')} />
+              <ConfirmationContact />
             ) : (
               <form onSubmit={handleSubmit} className="reveal reveal-delay-1 rounded-xl border border-lavender/60 bg-white p-8 md:p-10 shadow-sm space-y-5">
                 <div className="grid md:grid-cols-2 gap-5">
@@ -95,9 +106,15 @@ export function Contact() {
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     rows={4}
                     placeholder="Cuéntame en qué puedo ayudarte..."
+                    required
                   />
                   {errors.message && <p className="mt-1 text-sm text-mauve">{errors.message}</p>}
                 </div>
+                {status === 'error' && (
+                  <p role="alert" className="text-sm text-mauve">
+                    No se pudo enviar el mensaje. Inténtalo de nuevo.
+                  </p>
+                )}
                 <Button type="submit" variant="brand" disabled={status === 'submitting'}>
                   {status === 'submitting' ? 'Enviando...' : (
                     <>
@@ -126,19 +143,16 @@ function ContactItem({ icon, children }: { icon: React.ReactNode; children: Reac
   );
 }
 
-function ConfirmationContact({ onReset }: { onReset: () => void }) {
+function ConfirmationContact() {
   return (
     <div className="rounded-xl border border-lavender/60 bg-white p-8 md:p-10 shadow-sm text-center space-y-4">
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-lavender/30 text-mauve mx-auto mb-2">
         <Send size={20} />
       </div>
-      <h3 className="text-lg font-bold text-charcoal">Mensaje enviado (demo)</h3>
+      <h3 className="text-lg font-bold text-charcoal">¡Mensaje enviado!</h3>
       <p className="text-sm text-text-muted">
-        Gracias por escribir. Esta es una confirmación simulada: el mensaje no se envía realmente.
+        Gracias por escribir. Te responderé lo antes posible.
       </p>
-      <Button type="button" variant="outline" size="sm" onClick={onReset}>
-        Enviar otro mensaje
-      </Button>
     </div>
   );
 }

@@ -1,0 +1,31 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "field": "role", "order": "ASCENDING" },
+        { "field": "accountStatus", "order": "ASCENDING" },
+        { "field": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "bookings",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "field": "studentId", "order": "ASCENDING" },
+        { "field": "startTime", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "availability",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "field": "date", "order": "ASCENDING" },
+        { "field": "isActive", "order": "ASCENDING" },
+        { "field": "startTime", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

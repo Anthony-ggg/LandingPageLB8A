@@ -29,7 +29,7 @@ export function Reviews() {
       <SectionContainer>
         <SectionHeader
           title="Opiniones"
-          description="Contenido de demostración. Los comentarios son ficticios y solo tienen fines ilustrativos."
+          description="Lo que dicen nuestros estudiantes sobre su experiencia de aprendizaje."
         />
 
         <div className="grid md:grid-cols-3 gap-6">
@@ -49,11 +49,6 @@ export function Reviews() {
             Dejar mi comentario
           </Button>
         </div>
-
-        <p className="text-xs text-text-muted text-center mt-8 max-w-xs mx-auto">
-          En la versión definitiva, los comentarios podrán requerir moderación
-          antes de publicarse públicamente.
-        </p>
 
         <ReviewModal
           isOpen={open}
@@ -78,9 +73,6 @@ function ReviewCard({ testimonial, revealDelay = 1 }: { testimonial: Testimonial
             stroke={i < testimonial.rating ? 'none' : 'currentColor'}
           />
         ))}
-        <span className="ml-auto text-xs font-semibold text-mauve uppercase tracking-wider">
-          Demo
-        </span>
       </div>
       <p className="text-sm text-text-muted leading-relaxed mb-4">
         "{testimonial.comment}"
@@ -91,7 +83,6 @@ function ReviewCard({ testimonial, revealDelay = 1 }: { testimonial: Testimonial
         </div>
         <div>
           <p className="text-sm font-semibold text-charcoal">{testimonial.name}</p>
-          <p className="text-xs text-text-muted">Vista previa · Demo</p>
         </div>
       </div>
     </div>
@@ -171,13 +162,6 @@ function ReviewModal({
             placeholder="Cuéntanos tu experiencia..."
           />
           {errors.comment && <p className="mt-1 text-sm text-mauve">{errors.comment}</p>}
-        </div>
-        <div className="flex items-start gap-2 text-xs text-text-muted mt-2">
-          <AlertCircleIcon size={14} className="mt-1.5" />
-          <p>
-            Comentario de demostración. No se envía a ningún servidor ni se
-            persiste más allá de esta sesión.
-          </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 pt-4">
           <button

@@ -182,14 +182,6 @@ export function BookingModal({
           </div>
         </div>
 
-        <div className="flex items-start gap-2 text-xs text-text-muted mt-4">
-          <AlertCircle size={14} className="mt-1.5" />
-          <p>
-            Este es un prototipo de demostración. Al enviar, la solicitud no
-            genera una reserva real ni se almacenan datos en un servidor.
-          </p>
-        </div>
-
         <div className="flex flex-col sm:flex-row gap-3 pt-6">
           <button
             type="button"

@@ -285,7 +285,7 @@ export function Calendar({
               </div>
             </div>
             <p className="mt-4 text-xs text-text-muted">
-              Estos horarios son ficticios y solo forman parte del prototipo de demostración.
+              Recuerda que tu zona horaria local puede mostrar una fecha distinta a la de España.
             </p>
           </div>
         )}
